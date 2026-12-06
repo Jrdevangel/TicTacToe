@@ -1,0 +1,53 @@
+# Tic-Tac-Toe
+
+## Description
+
+This project implements a Tic-Tac-Toe game in Java, played through the console.
+
+The goal is to develop a game where the player competes against the computer, applying fundamental Java programming concepts such as two-dimensional arrays, loops, conditional statements, methods, and decision-making algorithms.
+
+## Current Features
+
+- Initialize a 3x3 game board.
+- Display the board in the console.
+- Read player coordinates using `Scanner`.
+- Place the player's symbol (`X`) on the selected position.
+- Validate row and column boundaries.
+- Prevent moves on occupied cells.
+- Request new coordinates when a move is invalid.
+
+## Technologies
+
+- Java
+- IntelliJ IDEA
+
+## Project Structure
+
+```text
+TicTacToe/
+├── src/
+│   └── Main.java
+├── .gitignore
+└── README.md
+```
+
+## How to Run
+
+1. Clone the repository.
+2. Open the project in IntelliJ IDEA.
+3. Run the `Main` class.
+4. Enter the requested row and column (1-3) in the console.
+
+## Development Roadmap
+
+- [x] Initialize the 3x3 board.
+- [x] Display the board in the console.
+- [x] Implement player input.
+- [x] Validate player moves.
+- [ ] Implement automatic retry for invalid moves (fully test).
+- [ ] Implement random computer moves.
+- [ ] Alternate turns between the player and the computer.
+- [ ] Detect winning combinations (rows, columns, and diagonals).
+- [ ] Detect a draw.
+- [ ] Implement basic computer intelligence (winning and blocking moves).
+- [ ] Implement the Minimax algorithm for an unbeatable computer.
