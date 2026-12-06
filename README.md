@@ -15,6 +15,7 @@ The goal is to develop a game where the player competes against the computer, ap
 - Validate row and column boundaries.
 - Prevent moves on occupied cells.
 - Request new coordinates when a move is invalid.
+- Generate random moves for the computer (`O`).
 
 ## Technologies
 
@@ -44,10 +45,14 @@ TicTacToe/
 - [x] Display the board in the console.
 - [x] Implement player input.
 - [x] Validate player moves.
-- [ ] Implement automatic retry for invalid moves (fully test).
-- [ ] Implement random computer moves.
+- [x] Implement automatic retry for invalid moves.
+- [x] Implement random computer moves.
 - [ ] Alternate turns between the player and the computer.
 - [ ] Detect winning combinations (rows, columns, and diagonals).
 - [ ] Detect a draw.
 - [ ] Implement basic computer intelligence (winning and blocking moves).
 - [ ] Implement the Minimax algorithm for an unbeatable computer.
+
+## Author
+
+Developed as part of my Java programming practice.

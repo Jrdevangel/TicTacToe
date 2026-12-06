@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
@@ -12,6 +13,9 @@ public class Main {
         printBoard(board);
 
         playerMove(board, scanner);
+        printBoard(board);
+
+        computerMove(board);
         printBoard(board);
 
         scanner.close();
@@ -68,6 +72,25 @@ public class Main {
                 System.out.println("Invalid move. Try again.");
             }
         }
+    }
+
+    public static void computerMove(char[][] board) {
+
+        Random random = new Random();
+
+        int row;
+        int column;
+
+        do {
+            row = random.nextInt(board.length);
+            column = random.nextInt(board[row].length);
+
+        } while (!isValidMove(board, row, column));
+
+        board[row][column] = 'O';
+
+        System.out.println("Computer played at row "+ (row + 1)
+                + ", column " + (column + 1));
     }
 
     public static boolean isValidMove(char[][] board, int row, int column) {
