@@ -12,6 +12,16 @@ public class Main {
         initializeBoard(board);
         printBoard(board);
 
+        System.out.println("Is the board full? " + isBoardFull(board));
+
+        char[][] testBoard = {
+                {'X', 'O', 'X'},
+                {'O', 'X', 'O'},
+                {'O', 'X', 'O'}
+        };
+
+        System.out.println("Is the test board full? " + isBoardFull(testBoard));
+
         playerMove(board, scanner);
         printBoard(board);
 
@@ -34,7 +44,7 @@ public class Main {
 
             for (int j = 0; j < board[i].length; j++) {
 
-                System.out.print(" " + board [i][j] + " ");
+                System.out.print(" " + board[i][j] + " ");
 
                 if (j < board[i].length - 1) {
                     System.out.print("|");
@@ -89,7 +99,7 @@ public class Main {
 
         board[row][column] = 'O';
 
-        System.out.println("Computer played at row "+ (row + 1)
+        System.out.println("Computer played at row " + (row + 1)
                 + ", column " + (column + 1));
     }
 
@@ -98,5 +108,20 @@ public class Main {
         return row >= 0 && row < board.length &&
                 column >= 0 && column < board[row].length &&
                 board[row][column] == ' ';
+    }
+
+    public static boolean isBoardFull(char[][] board) {
+
+        for (char[] row : board) {
+
+            for (char cell : row) {
+
+                if (cell == ' ') {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 }

@@ -16,6 +16,7 @@ The goal is to develop a game where the player competes against the computer, ap
 - Prevent moves on occupied cells.
 - Request new coordinates when a move is invalid.
 - Generate random moves for the computer (`O`).
+- Check whether the game board is full.
 
 ## Technologies
 
@@ -39,6 +40,13 @@ TicTacToe/
 3. Run the `Main` class.
 4. Enter the requested row and column (1-3) in the console.
 
+## Testing
+
+The `isBoardFull()` method has been tested with two scenarios:
+
+- Empty board: returns `false`.
+- Completely filled board: returns `true`.
+
 ## Development Roadmap
 
 - [x] Initialize the 3x3 board.
@@ -47,6 +55,7 @@ TicTacToe/
 - [x] Validate player moves.
 - [x] Implement automatic retry for invalid moves.
 - [x] Implement random computer moves.
+- [x] Implement board-full detection.
 - [ ] Alternate turns between the player and the computer.
 - [ ] Detect winning combinations (rows, columns, and diagonals).
 - [ ] Detect a draw.
