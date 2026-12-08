@@ -17,6 +17,8 @@ The goal is to develop a game where the player competes against the computer, ap
 - Request new coordinates when a move is invalid.
 - Generate random moves for the computer (`O`).
 - Check whether the game board is full.
+- Alternate turns between the player and the computer.
+- End the game when the board is full.
 
 ## Technologies
 
@@ -47,6 +49,13 @@ The `isBoardFull()` method has been tested with two scenarios:
 - Empty board: returns `false`.
 - Completely filled board: returns `true`.
 
+The turn alternation has also been tested:
+
+- The player and computer take turns making moves.
+- Invalid player moves are rejected.
+- The computer only moves when an empty cell is available.
+- The game ends when the board is full.
+
 ## Development Roadmap
 
 - [x] Initialize the 3x3 board.
@@ -56,7 +65,7 @@ The `isBoardFull()` method has been tested with two scenarios:
 - [x] Implement automatic retry for invalid moves.
 - [x] Implement random computer moves.
 - [x] Implement board-full detection.
-- [ ] Alternate turns between the player and the computer.
+- [x] Alternate turns between the player and the computer.
 - [ ] Detect winning combinations (rows, columns, and diagonals).
 - [ ] Detect a draw.
 - [ ] Implement basic computer intelligence (winning and blocking moves).

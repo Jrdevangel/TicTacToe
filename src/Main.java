@@ -12,21 +12,19 @@ public class Main {
         initializeBoard(board);
         printBoard(board);
 
-        System.out.println("Is the board full? " + isBoardFull(board));
+        while (!isBoardFull(board)) {
 
-        char[][] testBoard = {
-                {'X', 'O', 'X'},
-                {'O', 'X', 'O'},
-                {'O', 'X', 'O'}
-        };
+            playerMove(board, scanner);
+            printBoard(board);
 
-        System.out.println("Is the test board full? " + isBoardFull(testBoard));
+            if (!isBoardFull(board)) {
 
-        playerMove(board, scanner);
-        printBoard(board);
+                computerMove(board);
+                printBoard(board);
+            }
+        }
 
-        computerMove(board);
-        printBoard(board);
+        System.out.println("Game over! The board is full.");
 
         scanner.close();
     }
