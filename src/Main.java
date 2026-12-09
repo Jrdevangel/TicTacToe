@@ -122,4 +122,29 @@ public class Main {
 
         return true;
     }
+
+    public static boolean checkWinner(char[][] board, char symbol) {
+
+        for (int i = 0; i < board.length; i++) {
+
+            if (board[i][0] == symbol &&
+                    board[i][1] == symbol &&
+                    board[i][2] == symbol) {
+
+                return true;
+            }
+        }
+
+        for (int j = 0; j < board[0].length; j++) {
+
+            if (board[0][j] == symbol &&
+                    board[1][j] == symbol &&
+                    board[2][j] == symbol) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

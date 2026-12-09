@@ -20,6 +20,7 @@ The goal is to develop a game where the player competes against the computer, ap
 - Alternate turns between the player and the computer.
 - Implement a method to detect horizontal winning combinations.
 - End the game when the board is full.
+- Detect horizontal and vertical winning combinations.
 
 ## Technologies
 
@@ -57,7 +58,12 @@ The turn alternation has also been tested:
 - The computer only moves when an empty cell is available.
 - The game ends when the board is full.
 
-The `checkWinner()` method has been implemented to detect horizontal winning combinations. Its integration into the game loop and further testing are pending.
+The `checkWinner()` method has been implemented and tested:
+
+- Horizontal winning combinations.
+- Vertical winning combinations.
+
+Its integration into the game loop and diagonal detection are pending.
 
 ## Development Roadmap
 
@@ -70,7 +76,7 @@ The `checkWinner()` method has been implemented to detect horizontal winning com
 - [x] Implement board-full detection.
 - [x] Alternate turns between the player and the computer.
 - [x] Implement horizontal winning combination detection.
-- [ ] Implement vertical winning combination detection.
+- [x] Implement vertical winning combination detection.
 - [ ] Implement diagonal winning combination detection.
 - [ ] Integrate winner detection into the game loop.
 - [ ] Detect a draw.
