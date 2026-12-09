@@ -7,6 +7,16 @@ public class Main {
     public static void main(String[] args) {
 
         char[][] board = new char[3][3];
+
+        char[][] testBoard = {
+                {'X', ' ', ' '},
+                {' ', 'X', ' '},
+                {' ', ' ', 'X'}
+        };
+
+        System.out.println("Player wins: " + checkWinner(testBoard, 'X'));
+        System.out.println("Computer wins: " + checkWinner(testBoard, 'O'));
+
         Scanner scanner = new Scanner(System.in);
 
         initializeBoard(board);
@@ -143,6 +153,13 @@ public class Main {
 
                 return true;
             }
+        }
+
+        if (board[0][0] == symbol &&
+                board[1][1] == symbol &&
+                board[2][2] == symbol) {
+
+            return true;
         }
 
         return false;
