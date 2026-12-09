@@ -18,7 +18,6 @@ The goal is to develop a game where the player competes against the computer, ap
 - Generate random moves for the computer (`O`).
 - Check whether the game board is full.
 - Alternate turns between the player and the computer.
-- Implement a method to detect horizontal winning combinations.
 - End the game when the board is full.
 - Detect horizontal and vertical winning combinations.
 
