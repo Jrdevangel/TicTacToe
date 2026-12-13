@@ -1,4 +1,4 @@
-¡# Tic-Tac-Toe
+# Tic-Tac-Toe
 
 ## Description
 
@@ -19,7 +19,7 @@ The goal is to develop a game where the player competes against the computer, ap
 - Check whether the game board is full.
 - Alternate turns between the player and the computer.
 - End the game when the board is full.
-- Detect horizontal, vertical, and main diagonal winning combinations.
+- Detect horizontal, vertical, and both diagonal winning combinations.
 
 ## Technologies
 
@@ -62,8 +62,9 @@ The `checkWinner()` method has been implemented and tested:
 - Horizontal winning combinations.
 - Vertical winning combinations.
 - Main diagonal winning combination.
+- Secondary diagonal winning combination.
 
-Secondary diagonal detection and integration into the game loop are pending.
+Integration into the game loop is pending.
 
 ## Development Roadmap
 
@@ -78,7 +79,7 @@ Secondary diagonal detection and integration into the game loop are pending.
 - [x] Implement horizontal winning combination detection.
 - [x] Implement vertical winning combination detection.
 - [x] Implement main diagonal winning combination detection.
-- [ ] Implement secondary diagonal winning combination detection.
+- [x] Implement secondary diagonal winning combination detection.
 - [ ] Integrate winner detection into the game loop.
 - [ ] Detect a draw.
 - [ ] Implement basic computer intelligence (winning and blocking moves).

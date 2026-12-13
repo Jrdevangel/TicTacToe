@@ -9,9 +9,9 @@ public class Main {
         char[][] board = new char[3][3];
 
         char[][] testBoard = {
-                {'X', ' ', ' '},
+                {' ', ' ', 'X'},
                 {' ', 'X', ' '},
-                {' ', ' ', 'X'}
+                {'X', ' ', ' '}
         };
 
         System.out.println("Player wins: " + checkWinner(testBoard, 'X'));
@@ -158,6 +158,14 @@ public class Main {
         if (board[0][0] == symbol &&
                 board[1][1] == symbol &&
                 board[2][2] == symbol) {
+
+            return true;
+        }
+
+        // Check secondary diagonal
+        if (board[0][2] == symbol &&
+                board[1][1] == symbol &&
+                board[2][0] == symbol) {
 
             return true;
         }
