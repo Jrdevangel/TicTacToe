@@ -8,33 +8,45 @@ public class Main {
 
         char[][] board = new char[3][3];
 
-        char[][] testBoard = {
-                {' ', ' ', 'X'},
-                {' ', 'X', ' '},
-                {'X', ' ', ' '}
-        };
-
-        System.out.println("Player wins: " + checkWinner(testBoard, 'X'));
-        System.out.println("Computer wins: " + checkWinner(testBoard, 'O'));
-
         Scanner scanner = new Scanner(System.in);
 
         initializeBoard(board);
         printBoard(board);
 
-        while (!isBoardFull(board)) {
+        boolean gameOver = false;
+
+        while (!gameOver) {
 
             playerMove(board, scanner);
             printBoard(board);
 
-            if (!isBoardFull(board)) {
+            if (checkWinner(board, 'X')) {
+
+                System.out.println("Player wins!");
+                gameOver = true;
+
+            } else if (isBoardFull(board)) {
+
+                System.out.println("It's a draw!");
+                gameOver = true;
+
+            } else {
 
                 computerMove(board);
                 printBoard(board);
+
+                if (checkWinner(board, 'O')) {
+
+                    System.out.println("Computer wins!");
+                    gameOver = true;
+
+                } else if (isBoardFull(board)) {
+
+                     System.out.println("It's a draw!");
+                     gameOver = true;
+                }
             }
         }
-
-        System.out.println("Game over! The board is full.");
 
         scanner.close();
     }
@@ -135,11 +147,11 @@ public class Main {
 
     public static boolean checkWinner(char[][] board, char symbol) {
 
-        for (int i = 0; i < board.length; i++) {
+        for (char[] chars : board) {
 
-            if (board[i][0] == symbol &&
-                    board[i][1] == symbol &&
-                    board[i][2] == symbol) {
+            if (chars[0] == symbol &&
+                    chars[1] == symbol &&
+                    chars[2] == symbol) {
 
                 return true;
             }
@@ -162,14 +174,8 @@ public class Main {
             return true;
         }
 
-        // Check secondary diagonal
-        if (board[0][2] == symbol &&
+        return board[0][2] == symbol &&
                 board[1][1] == symbol &&
-                board[2][0] == symbol) {
-
-            return true;
-        }
-
-        return false;
+                board[2][0] == symbol;
     }
 }

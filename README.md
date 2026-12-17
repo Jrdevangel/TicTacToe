@@ -18,7 +18,9 @@ The goal is to develop a game where the player competes against the computer, ap
 - Generate random moves for the computer (`O`).
 - Check whether the game board is full.
 - Alternate turns between the player and the computer.
-- End the game when the board is full.
+- Detect player and computer victories.
+- Detect a draw when the board is full without a winner.
+- End the game when a player wins or the game ends in a draw.
 - Detect horizontal, vertical, and both diagonal winning combinations.
 
 ## Technologies
@@ -55,7 +57,9 @@ The turn alternation has also been tested:
 - The player and computer take turns making moves.
 - Invalid player moves are rejected.
 - The computer only moves when an empty cell is available.
-- The game ends when the board is full.
+- The game ends immediately when the player wins.
+- The game ends immediately when the computer wins.
+- A draw is detected when the board is full without a winner.
 
 The `checkWinner()` method has been implemented and tested:
 
@@ -64,7 +68,7 @@ The `checkWinner()` method has been implemented and tested:
 - Main diagonal winning combination.
 - Secondary diagonal winning combination.
 
-Integration into the game loop is pending.
+Winner detection and draw handling are integrated into the game loop.
 
 ## Development Roadmap
 
@@ -80,8 +84,8 @@ Integration into the game loop is pending.
 - [x] Implement vertical winning combination detection.
 - [x] Implement main diagonal winning combination detection.
 - [x] Implement secondary diagonal winning combination detection.
-- [ ] Integrate winner detection into the game loop.
-- [ ] Detect a draw.
+- [x] Integrate winner detection into the game loop.
+- [x] Detect a draw.
 - [ ] Implement basic computer intelligence (winning and blocking moves).
 - [ ] Implement the Minimax algorithm for an unbeatable computer.
 
