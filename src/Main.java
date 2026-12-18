@@ -22,12 +22,12 @@ public class Main {
 
             if (checkWinner(board, 'X')) {
 
-                System.out.println("Player wins!");
+                System.out.print("Player wins!");
                 gameOver = true;
 
             } else if (isBoardFull(board)) {
 
-                System.out.println("It's a draw!");
+                System.out.print("It's a draw!");
                 gameOver = true;
 
             } else {
@@ -37,12 +37,12 @@ public class Main {
 
                 if (checkWinner(board, 'O')) {
 
-                    System.out.println("Computer wins!");
+                    System.out.print("Computer wins!");
                     gameOver = true;
 
                 } else if (isBoardFull(board)) {
 
-                     System.out.println("It's a draw!");
+                     System.out.print("It's a draw!");
                      gameOver = true;
                 }
             }
@@ -87,9 +87,23 @@ public class Main {
         while (true) {
 
             System.out.print("Enter row (1-3): ");
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Enter a number.");
+                scanner.next();
+                continue;
+            }
+
             row = scanner.nextInt() - 1;
 
             System.out.print("Enter column (1-3): ");
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Enter a number.");
+                scanner.next();
+                continue;
+            }
+
             column = scanner.nextInt() - 1;
 
             if (isValidMove(board, row, column)) {
@@ -108,19 +122,35 @@ public class Main {
 
         Random random = new Random();
 
-        int row;
-        int column;
+        int[] move = new int[2];
 
-        do {
-            row = random.nextInt(board.length);
-            column = random.nextInt(board[row].length);
+        if (findWinningMove(board, 'O', move)) {
 
-        } while (!isValidMove(board, row, column));
+            board[move[0]][move[1]] = 'O';
 
-        board[row][column] = 'O';
+            System.out.println("Computer played at row " + (move[0] + 1)
+                    + ", column " + (move[1] + 1));
 
-        System.out.println("Computer played at row " + (row + 1)
-                + ", column " + (column + 1));
+        } else if (findWinningMove(board, 'X', move)) {
+
+            board[move[0]][move[1]] = 'O';
+
+            System.out.println("Computer blocked at row " + (move[0] + 1)
+                    + ", column " + (move[1] + 1));
+
+        } else {
+
+            int row;
+            int column;
+
+            do {
+                row = random.nextInt(board.length);
+                column = random.nextInt(board[row].length);
+
+            } while (!isValidMove(board, row, column));
+
+            board[row][column] = 'O';
+        }
     }
 
     public static boolean isValidMove(char[][] board, int row, int column) {
@@ -128,6 +158,34 @@ public class Main {
         return row >= 0 && row < board.length &&
                 column >= 0 && column < board[row].length &&
                 board[row][column] == ' ';
+    }
+
+    public static boolean findWinningMove(char[][] board, char symbol, int[] move) {
+
+        for (int i = 0; i < board.length; i++) {
+
+            for (int j = 0; j < board[i].length; j++) {
+
+                if (board[i][j] == ' ') {
+
+                    board[i][j] = symbol;
+
+                    if (checkWinner(board, symbol)) {
+
+                        move[0] = i;
+                        move[1] = j;
+
+                        board[i][j] = ' ';
+
+                        return true;
+                    }
+
+                    board[i][j] = ' ';
+                }
+            }
+        }
+
+        return false;
     }
 
     public static boolean isBoardFull(char[][] board) {

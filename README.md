@@ -13,15 +13,19 @@ The goal is to develop a game where the player competes against the computer, ap
 - Read player coordinates using `Scanner`.
 - Place the player's symbol (`X`) on the selected position.
 - Validate row and column boundaries.
+- Reject non-numeric input for row and column coordinates.
 - Prevent moves on occupied cells.
 - Request new coordinates when a move is invalid.
-- Generate random moves for the computer (`O`).
+- Generate random moves for the computer (`O`) when no immediate tactical move is available.
 - Check whether the game board is full.
 - Alternate turns between the player and the computer.
 - Detect player and computer victories.
 - Detect a draw when the board is full without a winner.
 - End the game when a player wins or the game ends in a draw.
 - Detect horizontal, vertical, and both diagonal winning combinations.
+- Detect immediate winning moves for the computer.
+- Block the player's immediate winning moves.
+- Prioritize winning moves over blocking moves and random moves.
 
 ## Technologies
 
@@ -47,28 +51,44 @@ TicTacToe/
 
 ## Testing
 
+### Board and Game Logic
+
 The `isBoardFull()` method has been tested with two scenarios:
 
 - Empty board: returns `false`.
 - Completely filled board: returns `true`.
 
-The turn alternation has also been tested:
-
-- The player and computer take turns making moves.
-- Invalid player moves are rejected.
-- The computer only moves when an empty cell is available.
-- The game ends immediately when the player wins.
-- The game ends immediately when the computer wins.
-- Draw detection has been tested with a full board containing no winning combination.
-
-The `checkWinner()` method has been implemented and tested:
+The `checkWinner()` method has been implemented and tested with:
 
 - Horizontal winning combinations.
 - Vertical winning combinations.
 - Main diagonal winning combination.
 - Secondary diagonal winning combination.
 
-Winner detection and draw handling are integrated into the game loop.
+The game loop has also been tested:
+
+- The player and computer take turns making moves.
+- The game ends immediately when the player wins.
+- The game ends immediately when the computer wins.
+- Draw detection works with a full board containing no winning combination.
+
+### Player Input Validation
+
+- Invalid row and column coordinates are rejected.
+- Moves on occupied cells are rejected.
+- Non-numeric input is rejected without terminating the game.
+- The player is prompted to enter new coordinates after an invalid move.
+
+### Basic Computer Intelligence
+
+The `findWinningMove()` method has been tested to identify winning positions and return their coordinates without modifying the original board.
+
+Basic computer intelligence has been implemented and tested:
+
+- The computer takes an immediate winning move when available.
+- The computer blocks an immediate winning move from the player.
+- The computer makes a random move when neither a winning move nor a blocking move is available.
+- Winning moves have priority over blocking moves.
 
 ## Development Roadmap
 
@@ -86,7 +106,8 @@ Winner detection and draw handling are integrated into the game loop.
 - [x] Implement secondary diagonal winning combination detection.
 - [x] Integrate winner detection into the game loop.
 - [x] Detect a draw.
-- [ ] Implement basic computer intelligence (winning and blocking moves).
+- [x] Implement non-numeric input validation.
+- [x] Implement basic computer intelligence (winning and blocking moves).
 - [ ] Implement the Minimax algorithm for an unbeatable computer.
 
 ## Author
