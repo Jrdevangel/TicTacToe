@@ -59,7 +59,7 @@ The turn alternation has also been tested:
 - The computer only moves when an empty cell is available.
 - The game ends immediately when the player wins.
 - The game ends immediately when the computer wins.
-- A draw is detected when the board is full without a winner.
+- Draw detection has been tested with a full board containing no winning combination.
 
 The `checkWinner()` method has been implemented and tested:
 
