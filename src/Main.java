@@ -1,5 +1,4 @@
 import java.util.Arrays;
-import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
@@ -42,8 +41,8 @@ public class Main {
 
                 } else if (isBoardFull(board)) {
 
-                     System.out.print("It's a draw!");
-                     gameOver = true;
+                    System.out.print("It's a draw!");
+                    gameOver = true;
                 }
             }
         }
@@ -120,36 +119,98 @@ public class Main {
 
     public static void computerMove(char[][] board) {
 
-        Random random = new Random();
+        int bestScore = Integer.MIN_VALUE;
 
-        int[] move = new int[2];
+        int bestRow = -1;
+        int bestColumn = -1;
 
-        if (findWinningMove(board, 'O', move)) {
+        for (int i = 0; i < board.length; i++) {
 
-            board[move[0]][move[1]] = 'O';
+            for (int j = 0; j < board[i].length; j++) {
 
-            System.out.println("Computer played at row " + (move[0] + 1)
-                    + ", column " + (move[1] + 1));
+                if (board[i][j] == ' ') {
 
-        } else if (findWinningMove(board, 'X', move)) {
+                    board[i][j] = 'O';
 
-            board[move[0]][move[1]] = 'O';
+                    int score = minimax(board, false);
 
-            System.out.println("Computer blocked at row " + (move[0] + 1)
-                    + ", column " + (move[1] + 1));
+                    board[i][j] = ' ';
+
+                    if (score > bestScore) {
+
+                        bestScore = score;
+                        bestRow = i;
+                        bestColumn = j;
+                    }
+                }
+            }
+        }
+
+        board[bestRow][bestColumn] = 'O';
+
+        System.out.println("Computer played at row " + (bestRow + 1)
+                + ", column " + (bestColumn + 1));
+    }
+
+    public static int minimax(char[][] board, boolean isMaximizing) {
+
+        if (checkWinner(board, 'O')) {
+            return 10;
+        }
+
+        if (checkWinner(board, 'X')) {
+            return -10;
+        }
+
+        if (isBoardFull(board)) {
+            return 0;
+        }
+
+        if (isMaximizing) {
+
+            int bestScore = Integer.MIN_VALUE;
+
+            for (int i = 0; i < board.length; i++) {
+
+                for (int j = 0; j < board[i].length; j++) {
+
+                    if (board[i][j] == ' ') {
+
+                        board[i][j] = 'O';
+
+                        int score = minimax(board, false);
+
+                        board[i][j] = ' ';
+
+                        bestScore = Math.max(bestScore, score);
+                    }
+                }
+            }
+
+            return bestScore;
 
         } else {
 
-            int row;
-            int column;
+            int bestScore = Integer.MAX_VALUE;
 
-            do {
-                row = random.nextInt(board.length);
-                column = random.nextInt(board[row].length);
+            for (int i = 0; i < board.length; i++) {
 
-            } while (!isValidMove(board, row, column));
+                for (int j = 0; j < board[i].length; j++) {
 
-            board[row][column] = 'O';
+                    if (board[i][j] == ' ') {
+
+                        board[i][j] = 'X';
+
+                        int score = minimax(board, true);
+
+                        board[i][j] = ' ';
+
+                        bestScore = Math.min(bestScore, score);
+                    }
+                }
+            }
+
+            return bestScore;
         }
     }
 
@@ -158,34 +219,6 @@ public class Main {
         return row >= 0 && row < board.length &&
                 column >= 0 && column < board[row].length &&
                 board[row][column] == ' ';
-    }
-
-    public static boolean findWinningMove(char[][] board, char symbol, int[] move) {
-
-        for (int i = 0; i < board.length; i++) {
-
-            for (int j = 0; j < board[i].length; j++) {
-
-                if (board[i][j] == ' ') {
-
-                    board[i][j] = symbol;
-
-                    if (checkWinner(board, symbol)) {
-
-                        move[0] = i;
-                        move[1] = j;
-
-                        board[i][j] = ' ';
-
-                        return true;
-                    }
-
-                    board[i][j] = ' ';
-                }
-            }
-        }
-
-        return false;
     }
 
     public static boolean isBoardFull(char[][] board) {

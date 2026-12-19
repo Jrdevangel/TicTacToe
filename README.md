@@ -4,7 +4,7 @@
 
 This project implements a Tic-Tac-Toe game in Java, played through the console.
 
-The goal is to develop a game where the player competes against the computer, applying fundamental Java programming concepts such as two-dimensional arrays, loops, conditional statements, methods, and decision-making algorithms.
+The goal is to develop a game where the player competes against the computer, applying fundamental Java programming concepts such as two-dimensional arrays, loops, conditional statements, methods, recursion, and decision-making algorithms.
 
 ## Current Features
 
@@ -16,16 +16,17 @@ The goal is to develop a game where the player competes against the computer, ap
 - Reject non-numeric input for row and column coordinates.
 - Prevent moves on occupied cells.
 - Request new coordinates when a move is invalid.
-- Generate random moves for the computer (`O`) when no immediate tactical move is available.
 - Check whether the game board is full.
 - Alternate turns between the player and the computer.
 - Detect player and computer victories.
 - Detect a draw when the board is full without a winner.
 - End the game when a player wins or the game ends in a draw.
 - Detect horizontal, vertical, and both diagonal winning combinations.
-- Detect immediate winning moves for the computer.
-- Block the player's immediate winning moves.
-- Prioritize winning moves over blocking moves and random moves.
+- Implement the Minimax algorithm to evaluate possible future moves.
+- Use MAX (`O`) to maximize the computer's score.
+- Use MIN (`X`) to minimize the computer's score.
+- Simulate possible moves recursively and restore the board after each simulation.
+- Select the computer's move based on the best outcome found by Minimax.
 
 ## Technologies
 
@@ -79,16 +80,18 @@ The game loop has also been tested:
 - Non-numeric input is rejected without terminating the game.
 - The player is prompted to enter new coordinates after an invalid move.
 
-### Basic Computer Intelligence
+### Minimax Algorithm
 
-The `findWinningMove()` method has been tested to identify winning positions and return their coordinates without modifying the original board.
+The Minimax algorithm has been implemented using recursive calls:
 
-Basic computer intelligence has been implemented and tested:
+- Terminal states are evaluated as computer wins (`+10`), player wins (`-10`), or draws (`0`).
+- The maximizing player (`O`) selects the highest available score.
+- The minimizing player (`X`) selects the lowest available score.
+- Possible moves are simulated and undone to preserve the original board.
+- The computer selects its move based on the best score returned by Minimax.
+- An initial game execution confirmed that the computer could win using the algorithm.
 
-- The computer takes an immediate winning move when available.
-- The computer blocks an immediate winning move from the player.
-- The computer makes a random move when neither a winning move nor a blocking move is available.
-- Winning moves have priority over blocking moves.
+Further testing is required to verify optimal play across different game situations.
 
 ## Development Roadmap
 
@@ -108,7 +111,9 @@ Basic computer intelligence has been implemented and tested:
 - [x] Detect a draw.
 - [x] Implement non-numeric input validation.
 - [x] Implement basic computer intelligence (winning and blocking moves).
-- [ ] Implement the Minimax algorithm for an unbeatable computer.
+- [x] Implement the Minimax algorithm.
+- [ ] Test Minimax against different player strategies.
+- [ ] Verify that the computer never loses when playing optimally.
 
 ## Author
 
